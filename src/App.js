@@ -5,43 +5,62 @@ import Art from './assets/latteArt.png';
 import latte from './assets/latte.png';
 import Expresso from './assets/expresso.png';
 import Product from './assets/product.png';
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react"; 
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 function App() {
+    const [isOpen, setIsOpen] = useState(false);
+      const scrollRef = useRef(null);
 
-  const scrollRef = useRef(null);
-  useEffect(() => {
-  const interval = setInterval(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollLeft += 200;
-    }
-  }, 2000);
+      useEffect(() => {
+        const interval = setInterval(() => {
+          if (scrollRef.current) {
+            scrollRef.current.scrollLeft += 200;
+          }
+        }, 2000);
+        return () => clearInterval(interval);
+      }, []);
 
-  return () => clearInterval(interval);
-}, []);
+      useEffect(() => {
+        AOS.init({ duration: 1000 });
+      }, []);
 
-useEffect(() => {
-    AOS.init({ duration: 1000 });
-  }, []);
+      return (
+        
+        <div className="App">
+      <header>
+        <nav className='flex justify-between items-center p-6 md:p-10 text-xl fixed top-0 left-0 w-full text-white backdrop-blur-xl z-[999]'>
+          <div>
+            <h1 className='text-3xl font-bold'>CHAFÉ</h1>
+          </div>
 
-  return (
-    
-    <div className="App">
-      <header >
-      <nav className=' flex justify-between p-10 text-xl fixed w-full text-white backdrop-blur-xl z-999'>
-        <div>
-          <h1 className='text-3xl font-bold'>CHAFÉ</h1>
-        </div>
-        <ul className='flex gap-20'>
-          <li className='font-bold hover:text-orange-400 transition '><a href='#'>OUR STORY</a></li>
-          <li className='font-bold hover:text-orange-400 transition '><a href='#section'>THE MENU</a></li>
-          <li className='font-bold hover:text-orange-400 transition '><a href='#img'>GALLERY</a></li>
-          <li className='font-bold hover:text-orange-400 transition '><a href='#footer'>VISIT US</a></li>
-        </ul>
-      <button className='hidde'><a><i class="fa-solid fa-bars"></i></a></button>
-      </nav>
+          <ul className={`
+            flex flex-col md:flex-row 
+            absolute md:static 
+            top-[80px] left-0 w-full md:w-auto 
+            bg-black/90 md:bg-transparent 
+            gap-10 md:gap-20 p-10 md:p-0
+            transition-all duration-300 ease-in
+            ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+          `}>
+            <li className='font-bold hover:text-orange-400 transition'><a href='#' onClick={() => setIsOpen(false)}>OUR STORY</a></li>
+            <li className='font-bold hover:text-orange-400 transition'><a href='#section' onClick={() => setIsOpen(false)}>THE MENU</a></li>
+            <li className='font-bold hover:text-orange-400 transition'><a href='#img' onClick={() => setIsOpen(false)}>GALLERY</a></li>
+            <li className='font-bold hover:text-orange-400 transition'><a href='#footer' onClick={() => setIsOpen(false)}>VISIT US</a></li>
+          </ul>
+
+          <button 
+            className='md:hidden text-3xl' 
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
+          </button>
+        </nav>
       </header>
       <main>
         <div>
@@ -64,8 +83,33 @@ useEffect(() => {
               </div>
             </div>
           </div>
-          <div>
-            <img src={LatteArt} className='w-150 rounded-4xl transition hover:scale-102'/>
+          <div className="w-full max-w-[600px] mx-auto">
+            <Swiper 
+            slidesPerView={1}
+            modules={[Navigation]}
+            navigation={true}
+            >
+              <SwiperSlide>
+                <img
+                 src={LatteArt} 
+                 className='w-full h-[400px] object-cover rounded-4xl transition hover:scale-105'
+                 />
+                </SwiperSlide>
+              <SwiperSlide>
+                <img 
+                src={Art} 
+                className='w-full h-[400px] object-cover rounded-4xl transition hover:scale-105'
+                alt="Art"
+              />
+                </SwiperSlide>
+              <SwiperSlide>
+                <img 
+                src={latte} 
+                className='w-full h-[400px] object-cover rounded-4xl transition hover:scale-105' 
+                />
+                </SwiperSlide>
+            </Swiper>
+            
           </div>
         </div>
 
@@ -152,8 +196,15 @@ useEffect(() => {
             <h1 className='text-3xl'>CHAFÉ</h1>
             <p className='w-70 text-xl'>Crafting experiences, one cup at a time. Visit us for the coffee, stay for the community.</p>
             <ul className='flex'>
-              <li><a><i className='fa-brands fa-facebook'></i></a></li>
-              <li><a><i className='fa-brands fa-tiktok'></i></a></li>
+              <li><a 
+              href='https://www.facebook.com/share/18aLg4n21M/?mibextid=wwXIfr'
+              target="_blank" 
+              rel="noopener noreferrer"
+              ><i className='fa-brands fa-facebook'></i></a></li>
+              <li><a 
+              target="_blank" 
+              rel="noopener noreferrer"
+              href='https://www.tiktok.com/@chafe_watbo'><i className='fa-brands fa-tiktok'></i></a></li>
             </ul>
           </div>
 
@@ -168,7 +219,11 @@ useEffect(() => {
 
             <h1 className='text-3xl'>Contact</h1>
             <p className='w-70 text-xl'>+85587662285</p>
-            <button><a>Get Directions</a></button>
+            <button className='bg-black text-white p-2 rounded-xl'><a href='https://maps.app.goo.gl/cYZV6guH8DTJ1kVp8'
+            target="_blank" 
+            rel="noopener noreferrer"
+            title='Chafé watbo'
+             >Get Directions</a></button>
           </div>
 
         </div>
